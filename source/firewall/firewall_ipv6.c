@@ -563,22 +563,22 @@ void do_ipv6_filter_table(FILE *fp){
    fprintf(fp, ":%s - [0:0]\n", "SSH_FILTER");
    if(bEthWANEnable)
    {
-   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",current_wan_ifname);
+   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",current_wan_ifname);
    }
    else if (erouterSSHEnable)
    {
-   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",current_wan_ifname);
-   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", ecm_wan_ifname);
+   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",current_wan_ifname);
+   fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
    }
    else
    {
        if (strcmp(current_wan_ifname,default_wan_ifname ) == 0)
        {
-        fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", ecm_wan_ifname);
+        fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
        }
        else
        {
-        fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", current_wan_ifname);
+        fprintf(fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", current_wan_ifname);
        }
       
    }
@@ -650,8 +650,8 @@ void do_ipv6_filter_table(FILE *fp){
    }
    #if defined(_COSA_BCM_ARM_) || defined(_PLATFORM_TURRIS_) || defined(_PLATFORM_BANANAPI_R4_)
         #if !defined(_CBR_PRODUCT_REQ_) && !defined (_BWG_PRODUCT_REQ_) && !defined (_CBR2_PRODUCT_REQ_)
-           fprintf(fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",XHS_IF_NAME);
-           fprintf(fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",LNF_IF_NAME);
+           fprintf(fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",XHS_IF_NAME);
+           fprintf(fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",LNF_IF_NAME);
 	   /* RDKB-57186 SNMP drop to XHS and LnF */
            fprintf(fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",XHS_IF_NAME);
            fprintf(fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",LNF_IF_NAME);
@@ -662,15 +662,15 @@ void do_ipv6_filter_table(FILE *fp){
        #endif
        fprintf(fp, "-A INPUT -p tcp -i privbr --match multiport  --dport 80,443 -j ACCEPT\n");
        
-       fprintf(fp, "-A FORWARD -i brlan1 -o erouter0 -p tcp -m multiport --dport 22,8080,8181 -j DROP\n");
-       fprintf(fp, "-A FORWARD -i br106 -o erouter0 -p tcp -m multiport --dport 22,8080,8181 -j DROP\n");
+       fprintf(fp, "-A FORWARD -i brlan1 -o erouter0 -p tcp -m multiport --dport 22,8080,8181 -j ACCEPT\n");
+       fprintf(fp, "-A FORWARD -i br106 -o erouter0 -p tcp -m multiport --dport 22,8080,8181 -j ACCEPT\n");
    #endif
    if ( !bEthWANEnable )
    {
       fprintf(fp,"-A INPUT -p tcp --match multiport  --dport 80,443 -j DROP\n");
    }
-   fprintf(fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j DROP\n");
-   fprintf(fp,"-A INPUT -p tcp -i br106 --dport 22 -j DROP\n");
+   fprintf(fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j ACCEPT\n");
+   fprintf(fp,"-A INPUT -p tcp -i br106 --dport 22 -j ACCEPT\n");
    int retval = 0;
    char tmpsysQuery[MAX_QUERY];
    memset(tmpsysQuery, 0, sizeof(tmpsysQuery));
