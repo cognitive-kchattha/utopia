@@ -5657,12 +5657,12 @@ int lan_telnet_ssh(FILE *fp, int family)
 
        if(family == AF_INET6) {
            if(!isBridgeMode) //brlan0 exists
-               fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j DROP\n", "INPUT", lan_ifname);
+               fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j ACCEPT\n", "INPUT", lan_ifname);
 
-           fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j DROP\n", "INPUT", cmdiag_ifname); //lan0 always exist
+           fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j ACCEPT\n", "INPUT", cmdiag_ifname); //lan0 always exist
        }
        else {
-           fprintf(fp, "-A %s -p tcp --dport 22 -j DROP\n", "lan2self_mgmt");
+           fprintf(fp, "-A %s -p tcp --dport 22 -j ACCEPT\n", "lan2self_mgmt");
        }
    }
 #ifdef _HUB4_PRODUCT_REQ_
@@ -5682,12 +5682,12 @@ int lan_telnet_ssh(FILE *fp, int family)
        {
            if(family == AF_INET6) {
                if(!isBridgeMode) //brlan0 exists
-                   fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j DROP\n", "INPUT", lan_ifname);
+                   fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j ACCEPT\n", "INPUT", lan_ifname);
 
-               fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j DROP\n", "INPUT", cmdiag_ifname); //lan0 always exist
+               fprintf(fp, "-A %s -i %s -p tcp --dport 22 -j ACCEPT\n", "INPUT", cmdiag_ifname); //lan0 always exist
            }
            else {
-               fprintf(fp, "-A %s -p tcp --dport 22 -j DROP\n", "lan2self_mgmt");
+               fprintf(fp, "-A %s -p tcp --dport 22 -j ACCEPT\n", "lan2self_mgmt");
            }
 
        }
@@ -11231,7 +11231,7 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A FORWARD -i brlan112 -o brlan0 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i brlan112 -o brlan1 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i erouter0 -o brlan112 -j DROP\n");
-    fprintf(filter_fp, "-A FORWARD -i brlan112 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A FORWARD -i brlan112 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
 
     fprintf(filter_fp, "-A INPUT -i brlan113 -d 169.254.1.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brlan113 -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -11241,7 +11241,7 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A FORWARD -i brlan113 -o brlan0 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i brlan113 -o brlan1 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i erouter0 -o brlan113 -j DROP\n");
-    fprintf(filter_fp, "-A FORWARD -i brlan113 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A FORWARD -i brlan113 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
 
     fprintf(filter_fp, "-A INPUT -i brlan115 -d 169.254.5.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brlan115 -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -11251,7 +11251,7 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A FORWARD -i brlan115 -o brlan0 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i brlan115 -o brlan1 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i erouter0 -o brlan115 -j DROP\n");
-    fprintf(filter_fp, "-A FORWARD -i brlan115 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A FORWARD -i brlan115 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
 
     fprintf(filter_fp, "-A INPUT -i brebhaul -d 169.254.85.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brebhaul -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -11264,7 +11264,7 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A FORWARD -i ath12 -o brlan0 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i ath12 -o brlan1 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i erouter0 -o ath12 -j DROP\n");
-    fprintf(filter_fp, "-A FORWARD -i ath12 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A FORWARD -i ath12 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
 
     fprintf(filter_fp, "-A INPUT -i ath13 -d 169.254.1.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i ath13 -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -11274,7 +11274,7 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A FORWARD -i ath13 -o brlan0 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i ath13 -o brlan1 -j DROP\n");
     fprintf(filter_fp, "-A FORWARD -i erouter0 -o ath13 -j DROP\n");
-    fprintf(filter_fp, "-A FORWARD -i ath13 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A FORWARD -i ath13 -d 192.168.100.1/32 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
 
     fprintf(filter_fp, "-A INPUT -i brebhaul -d 169.254.85.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brebhaul -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -11300,8 +11300,8 @@ static int prepare_multinet_filter_forward (FILE *filter_fp)
     fprintf(filter_fp, "-A INPUT -i brebhaul -d 169.254.85.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brebhaul -m pkttype ! --pkt-type unicast -j ACCEPT\n");
 #elif defined(_HUB4_PRODUCT_REQ_)
-    fprintf(filter_fp, "-A INPUT -i brlan6 -d 169.254.0.0/24 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
-    fprintf(filter_fp, "-A INPUT -i brlan7 -d 169.254.1.0/24 -p tcp -m multiport --dport 22,80,443 -j DROP\n");
+    fprintf(filter_fp, "-A INPUT -i brlan6 -d 169.254.0.0/24 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
+    fprintf(filter_fp, "-A INPUT -i brlan7 -d 169.254.1.0/24 -p tcp -m multiport --dport 22,80,443 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brlan6 -d 169.254.0.0/24 -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brlan6 -m pkttype ! --pkt-type unicast -j ACCEPT\n");
     fprintf(filter_fp, "-A INPUT -i brlan7 -d 169.254.1.0/24 -j ACCEPT\n");
@@ -12450,31 +12450,31 @@ static int prepare_subtables(FILE *raw_fp, FILE *mangle_fp, FILE *nat_fp, FILE *
            //ETH WAN is TC XB6 exclusive feature
             if (strcmp(current_wan_ifname, default_wan_ifname ) == 0)
             {
-              fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", current_wan_ifname);
+              fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", current_wan_ifname);
             }
             else
             {
-              fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", default_wan_ifname);
+              fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", default_wan_ifname);
             }
    }
    else if (erouterSSHEnable)  // Applicable only for PUMA7 platforms
    {
-       fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",current_wan_ifname);
-       fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", ecm_wan_ifname);
+       fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",current_wan_ifname);
+       fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
    }
    else {
        if (isEponEnable) 
-           fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j DROP\n", ecm_wan_ifname);
+           fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
        else
          {
             if (strcmp(current_wan_ifname, default_wan_ifname ) == 0)
             {
-               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", ecm_wan_ifname);
-               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", current_wan_ifname);
+               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
+               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", current_wan_ifname);
             }
             else
             {
-               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", default_wan_ifname);
+               fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", default_wan_ifname);
             }
          }
    }
@@ -12552,8 +12552,8 @@ static int prepare_subtables(FILE *raw_fp, FILE *mangle_fp, FILE *nat_fp, FILE *
 
    #if defined(_COSA_BCM_ARM_) || defined(_PLATFORM_TURRIS_) || defined(_PLATFORM_BANANAPI_R4_)
        #if !defined(_CBR_PRODUCT_REQ_) && !defined (_BWG_PRODUCT_REQ_) && !defined (_CBR2_PRODUCT_REQ_)
-           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",XHS_IF_NAME);
-           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",LNF_IF_NAME);
+           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",XHS_IF_NAME);
+           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",LNF_IF_NAME);
 	   /* RDKB-57186 SNMP drop to XHS and LnF */
            fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",XHS_IF_NAME);
            fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",LNF_IF_NAME);
@@ -12565,8 +12565,8 @@ static int prepare_subtables(FILE *raw_fp, FILE *mangle_fp, FILE *nat_fp, FILE *
        fprintf(filter_fp, "-A INPUT -p tcp -i privbr --match multiport  --dport 80,443 -j ACCEPT\n");
    #endif
    fprintf(filter_fp,"-A INPUT -p tcp --match multiport  --dport 80,443 -j DROP\n");
-   fprintf(filter_fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j DROP\n");
-   fprintf(filter_fp,"-A INPUT -p tcp -i br106 --dport 22 -j DROP\n");
+   fprintf(filter_fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j ACCEPT\n");
+   fprintf(filter_fp,"-A INPUT -p tcp -i br106 --dport 22 -j ACCEPT\n");
    int ret = 0;
    char tmpQuery[MAX_QUERY];
    memset(tmpQuery, 0, sizeof(tmpQuery));
@@ -14162,9 +14162,9 @@ static int prepare_disabled_ipv4_firewall(FILE *raw_fp, FILE *mangle_fp, FILE *n
    /* Filtering firewall rules for ssh and SNMP in bridgemode*/
    fprintf(filter_fp, ":%s - [0:0]\n", "LOG_SSH_DROP");
    fprintf(filter_fp, ":%s - [0:0]\n", "SSH_FILTER");
-   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n", ecm_wan_ifname);
+   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n", ecm_wan_ifname);
    //if (erouterSSHEnable || bEthWANEnable)
-   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",current_wan_ifname);
+   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",current_wan_ifname);
    fprintf(filter_fp, "-A LOG_SSH_DROP -j LOG --log-prefix \"SSH Connection Blocked: \" --log-level %d --log-tcp-sequence --log-tcp-options --log-ip-options -m limit --limit 1/minute --limit-burst 1\n", syslog_level);
    fprintf(filter_fp, "-A LOG_SSH_DROP -j DROP\n");
 
@@ -14173,8 +14173,8 @@ static int prepare_disabled_ipv4_firewall(FILE *raw_fp, FILE *mangle_fp, FILE *n
    fprintf(filter_fp, "-A INPUT -i %s -p udp -m udp --dport 161 -j xlog_drop_lan2self\n", XHS_IF_NAME);
    fprintf(filter_fp, "-A INPUT -i %s -p udp -m udp --dport 161 -j xlog_drop_lan2self\n", LNF_IF_NAME);
 
-   fprintf(filter_fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j DROP\n");
-   fprintf(filter_fp,"-A INPUT -p tcp -i br106 --dport 22 -j DROP\n");
+   fprintf(filter_fp,"-A INPUT -p tcp -i brlan1 --dport 22 -j ACCEPT\n");
+   fprintf(filter_fp,"-A INPUT -p tcp -i br106 --dport 22 -j ACCEPT\n");
    //SNMPv3 chains for logging and filtering
    fprintf(filter_fp, ":%s - [0:0]\n", "SNMPDROPLOG");
    fprintf(filter_fp, ":%s - [0:0]\n", "SNMP_FILTER");
@@ -14293,8 +14293,8 @@ static int prepare_disabled_ipv4_firewall(FILE *raw_fp, FILE *mangle_fp, FILE *n
    }
    #if defined(_COSA_BCM_ARM_) || defined(_PLATFORM_TURRIS_) || defined(_PLATFORM_BANANAPI_R4_)
         #if !defined(_CBR_PRODUCT_REQ_) && !defined (_BWG_PRODUCT_REQ_) && !defined (_CBR2_PRODUCT_REQ_)
-           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",XHS_IF_NAME);
-           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j DROP\n",LNF_IF_NAME);
+           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",XHS_IF_NAME);
+           fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p tcp -m multiport --dport 22,23,80,443 -j ACCEPT\n",LNF_IF_NAME);
 	   /* RDKB-57186 SNMP drop to XHS and LnF */
            fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",XHS_IF_NAME);
            fprintf(filter_fp, "-A FORWARD -i %s -o privbr -p udp --dport 161 -j DROP\n",LNF_IF_NAME);
@@ -15522,7 +15522,7 @@ void updateManageWiFiRules(void * busHandle, char * pCurWanInterface, FILE * fil
             psmGet(bus_handle,aParamName, aParamVal, sizeof(aParamVal));
             if ('\0' != aParamVal[0])
             {
-                fprintf(filterFp, "-A INPUT -p tcp -i %s --dport 22 -j DROP\n", aParamVal);
+                fprintf(filterFp, "-A INPUT -p tcp -i %s --dport 22 -j ACCEPT\n", aParamVal);
                 fprintf(filterFp, "-A INPUT -d %s/32 -i %s -j ACCEPT\n", aV4Addr,aParamVal);
                 fprintf(filterFp, "-A INPUT -i %s -j lan2self\n", aParamVal);
                 fprintf(filterFp, "-A FORWARD -i %s -o %s -j ACCEPT\n", aParamVal,aParamVal);

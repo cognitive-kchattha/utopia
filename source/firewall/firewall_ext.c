@@ -210,7 +210,7 @@ int prepare_ipv4_rule_ex_mode(FILE *raw_fp, FILE *mangle_fp, FILE *nat_fp, FILE 
 
    do_wan2self_attack(filter_fp,cellular_ipaddr);
 
-   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",cellular_ifname);
+   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",cellular_ifname);
 #if defined(_WNXL11BWL_PRODUCT_REQ_) || defined (_SCER11BEL_PRODUCT_REQ_) || defined(_SCXF11BFL_PRODUCT_REQ_)
    fprintf(filter_fp, "-A INPUT -i brlan112 -d 169.254.70.0/24 -j ACCEPT\n");
    fprintf(filter_fp, "-A INPUT -i brlan112 -m pkttype ! --pkt-type unicast -j ACCEPT\n");
@@ -421,7 +421,7 @@ int prepare_ipv6_rule_ex_mode(FILE *raw_fp, FILE *mangle_fp, FILE *nat_fp, FILE 
    fprintf(filter_fp, "-A INPUT -i lo -p udp --dport 53 -j DROP \n");
    fprintf(filter_fp, "-A INPUT -i lo -p tcp --dport 53 -j DROP \n");
    
-   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j SSH_FILTER\n",cellular_ifname);
+   fprintf(filter_fp, "-A INPUT -i %s -p tcp -m tcp --dport 22 -j ACCEPT\n",cellular_ifname);
 
    filter_ipv6_icmp_limit_rules(filter_fp);
    do_ssh_IpAccessTable(filter_fp, "22", AF_INET6, cellular_ifname);
